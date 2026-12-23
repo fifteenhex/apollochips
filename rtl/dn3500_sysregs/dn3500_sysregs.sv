@@ -26,7 +26,9 @@
 //   11 dto  AT DMA timeout             10 pdm  parity error during DMA
 //    9 pio  AT I/O parity (IO_CH_CK)    8 cto  CPU timeout (no memory)
 //  7:4 pe3:pe0 parity error, by byte (pe3 = D31..24)
-//    3 ip   the interrupt controllers' INT
+//    3 0    the DN3000's ip (the 8259s' INT) is not here on the DN3500:
+//           MAME has it "DN3000 only", and SR10.4's AEGIS treats a set bit 3
+//           as a hardware error (doc/dn3500.md, the status register)
 //    2 fp   floating-point owner trap
 //    1 iot  AT I/O-cycle timeout
 //    0 nm   1 = normal mode, 0 = service mode (the switch)
@@ -169,7 +171,7 @@ module dn3500_sysregs #(
     end
 
     wire [15:0] status = {STATUS15, 1'b0, mto, uto, dto, pdm, pio, cto,
-                          pe, pic_int, fpt, iot, normal_mode};
+                          pe, 1'b0, fpt, iot, normal_mode};
 
     always_comb begin
         dout    = 32'h0;

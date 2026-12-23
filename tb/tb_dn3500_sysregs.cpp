@@ -100,12 +100,10 @@ int main(int argc, char **argv) {
     wr(STATUS, 0, 0xC, 0);              // PROM 0x7464: clr.w $10000
     ck("a word write clears every latched bit", status(), 0x8000);
     top->pic_int = 1; top->eval();
-    ck("the PICs' INT is status bit 3", status(), 0x8008);
-    ck("...and level 6 (unverified level)", top->ipl, 6);
-    wr(STATUS, 0, 0xC, 0);
-    ck("bit 3 is the INT itself, not latched: a write leaves it", status(), 0x8008);
+    ck("the PICs' INT is not in status (the DN3000's bit 3)", status(), 0x8000);
+    ck("...it is level 6 (unverified level)", top->ipl, 6);
     top->pic_int = 0; top->eval();
-    ck("INT gone, bit 3 gone", status(), 0x8000);
+    ck("INT gone, level 0", top->ipl, 0);
 
     printf("parity (PROM 0x7440-0x74b8)\n");
     wr(CTRL, 0, 0x4, 0x00000000);
