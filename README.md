@@ -26,6 +26,13 @@ document confirms).
 | `dn3500_nodeid`  | the network ID PROM                                                          | yes  | 64 checks | 10 of 10 | yes    | [doc/dn3500.md](doc/dn3500.md) |
 | display          | mono 1280x1024 and colour controllers (Engineering Handbook p. 12-16..12-22) | no   | --        | --       | no     | [doc/dn3500.md](doc/dn3500.md) |
 
+**What the blocks have run**, inside smol68k's DN3500 machine (its
+`docs/dn3500.md`; Verilator, epyc, 23 Dec): the DN3500 boot PROM to its
+`>` prompt and through its self-test, and the SR10.4 boot cartridge's
+standalone Domain/OS kernel to its banner, "Domain/OS kernel(7), revision
+10.4, February 14, 1992", with the 68030's PMMU on and the 8259A pair
+delivering its interrupts.
+
 [doc/dn3500.md](doc/dn3500.md) is the DN3500's memory map and every
 Apollo register on it, each fact with the document page or the boot
 PROM address that settles it. No pin tables: no DN3500 schematic or
