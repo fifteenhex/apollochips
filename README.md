@@ -18,7 +18,20 @@ document confirms).
 
 ## State
 
-No blocks yet; see [doc/roadmap.md](doc/roadmap.md).
+| Block            | Function                                                                     | Core | Testbench | Mutants  | Bridge | Doc                            |
+| ---------------- | ---------------------------------------------------------------------------- | ---- | --------- | -------- | ------ | ------------------------------ |
+| `dn3500_decode`  | the DN3500's physical address decode, register selects, AT I/O translation   | yes  | 95 checks | 37 of 37 | yes    | [doc/dn3500.md](doc/dn3500.md) |
+| `dn3500_sysregs` | CPU status/control, parity page, master request, selective clears, IPL       | yes  | 81 checks | 47 of 47 | yes    | [doc/dn3500.md](doc/dn3500.md) |
+| `dn3500_atmap`   | the DMA address translation map (1024 entries; also plain RAM)               | yes  | 1057      | 19 of 19 | yes    | [doc/dn3500.md](doc/dn3500.md) |
+| `dn3500_nodeid`  | the network ID PROM                                                          | yes  | 64 checks | 10 of 10 | yes    | [doc/dn3500.md](doc/dn3500.md) |
+| display          | mono 1280x1024 and colour controllers (Engineering Handbook p. 12-16..12-22) | no   | --        | --       | no     | [doc/dn3500.md](doc/dn3500.md) |
+
+[doc/dn3500.md](doc/dn3500.md) is the DN3500's memory map and every
+Apollo register on it, each fact with the document page or the boot
+PROM address that settles it. No pin tables: no DN3500 schematic or
+gate-array data sheet exists on bitsavers; the DN3500's Apollo logic
+is gate arrays and PALs whose pinouts are not documented. Every figure
+is from simulation; nothing has been compared with a real DN3500.
 
 ## Building and testing
 
